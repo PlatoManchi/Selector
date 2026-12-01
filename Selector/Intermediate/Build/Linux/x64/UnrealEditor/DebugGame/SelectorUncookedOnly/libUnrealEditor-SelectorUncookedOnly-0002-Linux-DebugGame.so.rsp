@@ -1,0 +1,10 @@
+"/mnt/dev/Dev/CustomPluginFinal/Plugins/Selector/Intermediate/Build/Linux/x64/UnrealEditor/DebugGame/SelectorUncookedOnly/Module.SelectorUncookedOnly.cpp.o"
+"/mnt/dev/Dev/CustomPluginFinal/Plugins/Selector/Intermediate/Build/Linux/x64/UnrealEditor/DebugGame/SelectorUncookedOnly/K2Node_SelectorSelect.cpp.o"
+"/mnt/dev/Dev/CustomPluginFinal/Plugins/Selector/Intermediate/Build/Linux/x64/UnrealEditor/DebugGame/SelectorUncookedOnly/SelectorUncookedOnlyModule.cpp.o"
+-soname="libUnrealEditor-SelectorUncookedOnly-0002-Linux-DebugGame.so"
+-rpath="${ORIGIN}/../../../../../../../../home/platom/Programs/Linux_Unreal_Engine_5.8.4/Engine/Binaries/Linux"
+-rpath-link="/mnt/dev/Dev/CustomPluginFinal/Plugins/Selector/Binaries/Linux"
+-L"../Binaries/Linux"
+-L"/mnt/dev/Dev/CustomPluginFinal/Plugins/Selector/Binaries/Linux"
+--start-group
+--end-group
