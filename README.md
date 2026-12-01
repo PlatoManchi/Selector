@@ -69,8 +69,8 @@ PublicDependencyModuleNames.AddRange(new string[]
 
 ## Quick start
 
-1. **Create a context.** In the Content Browser, choose *Add → Selector → Selector Context*, or subclass `USelectorContext` in C++. See [Contexts](#contexts).
-2. **Create the asset.** Choose *Add → Selector → Selector*. A dialog asks for:
+1. **Create a context.** In the Content Browser, choose *Right click → Selector → Selector Context*, or subclass `USelectorContext` in C++. See [Contexts](#contexts).
+2. **Create the asset.** Choose *Right click → Selector → Selector*. A dialog asks for:
    - **Return type**: the type of value every entry returns. You can't change it later.
    - **Context**: the context class this selector evaluates against.
 
@@ -154,7 +154,11 @@ public:
     bool bIsInCombat = false;
 
 protected:
+`   virtual void OnOwningObjectSet_Implementation(UObject* NewOwningObject) override;
     virtual void GatherContextData_Implementation() override;
+    
+    UPROPERTY(Transient, BlueprintReadOnly, Category = "Selector")
+    AMyCharacter* OwningCharacter = nullptr;
 };
 ```
 
@@ -166,12 +170,17 @@ protected:
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(HealthSelectorContext)
 
+void UHealthSelectorContext::OnOwningObjectSet_Implementation(UObject* NewOwningObject)
+{
+    OwningCharacter = Cast<AMyCharacter>(NewOwningObject);
+}
+
 void UHealthSelectorContext::GatherContextData_Implementation()
 {
-    if (const AMyCharacter* Character = Cast<AMyCharacter>(GetOwningObject()))
+    if (OwningCharacter)
     {
-        HealthPercent = Character->GetHealthPercent();
-        bIsInCombat   = Character->IsInCombat();
+        HealthPercent = OwningCharacter->GetHealthPercent();
+        bIsInCombat   = OwningCharacter->IsInCombat();
     }
 }
 ```
