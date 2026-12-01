@@ -1,9 +1,0 @@
-{
-	"BuildId": "55116800",
-	"Modules": 
-	{
-		"Selector": "libUnrealEditor-Selector-Linux-DebugGame.so",
-		"SelectorEditor": "libUnrealEditor-SelectorEditor-Linux-DebugGame.so",
-		"SelectorUncookedOnly": "libUnrealEditor-SelectorUncookedOnly-Linux-DebugGame.so"
-	}
-}
