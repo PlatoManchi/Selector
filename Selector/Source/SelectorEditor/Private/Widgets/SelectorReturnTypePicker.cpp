@@ -164,19 +164,6 @@ void SSelectorReturnTypePicker::Construct(const FArguments& InArgs)
             .Padding(0.0f, 8.0f, 0.0f, 0.0f)
             [
                 SNew(SHorizontalBox)
-
-                + SHorizontalBox::Slot()
-                .AutoWidth()
-                .Padding(0.0f, 0.0f, 8.0f, 0.0f)
-                [
-                    SNew(SButton)
-                    .Text(LOCTEXT("Cancel", "Cancel"))
-                    .OnClicked(
-                        this,
-                        &SSelectorReturnTypePicker::OnCancelClicked
-                    )
-                ]
-
                 + SHorizontalBox::Slot()
                 .AutoWidth()
                 [
@@ -190,6 +177,17 @@ void SSelectorReturnTypePicker::Construct(const FArguments& InArgs)
                     .OnClicked(
                         this,
                         &SSelectorReturnTypePicker::OnCreateClicked
+                    )
+                ]
+                + SHorizontalBox::Slot()
+                .AutoWidth()
+                .Padding(0.0f, 0.0f, 8.0f, 0.0f)
+                [
+                    SNew(SButton)
+                    .Text(LOCTEXT("Cancel", "Cancel"))
+                    .OnClicked(
+                        this,
+                        &SSelectorReturnTypePicker::OnCancelClicked
                     )
                 ]
             ]

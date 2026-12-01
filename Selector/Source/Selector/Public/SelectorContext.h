@@ -28,14 +28,29 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Selector")
 	UObject* GetOwningObject() const { return OwningObject.Get(); }
 
+	/**
+	 * Sets the object this context gathers data from, then calls OnOwningObjectSet if it changed.
+	 * The selector calls this when it creates the context, with the object that holds the FSelector.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Selector")
 	void SetOwningObject(UObject* InOwningObject);
-	
+
 	// Lets Blueprint subclasses use world-context nodes (timers, traces, etc.).
 	virtual UWorld* GetWorld() const override;
 
 protected:
 	virtual void GatherContextData_Implementation();
+
+	/**
+	 * Called after the owning object is set: when the selector creates this context (OwningObject is the
+	 * object holding the FSelector), and again whenever SetOwningObject changes it. Initialize the context
+	 * here, e.g. cache components of the owner or fill values that don't change between selections.
+	 * The owning object is already stored, so GetOwningObject and world-context nodes work. Does nothing by default.
+	 * Implement in C++ (OnOwningObjectSet_Implementation) or Blueprint.
+	 */
+	UFUNCTION(BlueprintNativeEvent, Category = "Selector", meta = (DisplayName = "On Owning Object Set"))
+	void OnOwningObjectSet(UObject* NewOwningObject);
+	virtual void OnOwningObjectSet_Implementation(UObject* NewOwningObject);
 
 private:
 	// Weak so a context kept around doesn't keep its owning object alive.

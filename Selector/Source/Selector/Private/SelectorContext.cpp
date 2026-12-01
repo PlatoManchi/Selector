@@ -8,7 +8,19 @@ void USelectorContext::GatherContextData_Implementation()
 
 void USelectorContext::SetOwningObject(UObject* InOwningObject)
 {
+	// Setting the same object again doesn't re-initialize the context.
+	if (OwningObject.Get() == InOwningObject)
+	{
+		return;
+	}
+
+	// Stored before the event so the implementation can use GetOwningObject and GetWorld.
 	OwningObject = InOwningObject;
+	OnOwningObjectSet(InOwningObject);
+}
+
+void USelectorContext::OnOwningObjectSet_Implementation(UObject* NewOwningObject)
+{
 }
 
 UWorld* USelectorContext::GetWorld() const
